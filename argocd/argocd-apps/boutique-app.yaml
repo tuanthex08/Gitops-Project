@@ -1,0 +1,24 @@
+# Modified by tuanthex08, 2026: point to my repository
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: boutique-app
+  namespace: argocd
+spec:
+  project: default
+
+  source:
+    repoURL: https://github.com/tuanthex08/Gitops-Project.git
+    targetRevision: HEAD
+    path: .
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: boutique-app
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+    - CreateNamespace=true
